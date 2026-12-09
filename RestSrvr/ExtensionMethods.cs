@@ -14,6 +14,27 @@ namespace RestSrvr
     public static class ExtensionMethods
     {
 
+
+        /// <summary>
+        /// Get the external address 
+        /// </summary>
+        /// <remarks>Allows the APIs in SanteDB to understand how the client accesses this request if behind a 
+        /// proxy (via X-Original-URL) or configured (via ExternalHostPort) or the original request URI</remarks>
+        public static Uri GetOriginalUrl(this HttpListenerRequest me)
+        {
+
+            if (me.Headers["X-Original-URL"] != null &&
+                Uri.TryCreate(me.Headers["X-Original-URL"], UriKind.Absolute, out var uri))
+            {
+                return uri;
+            }
+            else
+            {
+                return me.Url;
+            }
+
+        }
+
         /// <summary>
         /// Get most preferred content type header that the client supports
         /// </summary>
