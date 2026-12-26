@@ -97,7 +97,7 @@ namespace RestSrvr
                                     JsonSerializer jsz = new JsonSerializer()
                                     {
                                         TypeNameAssemblyFormatHandling = TypeNameAssemblyFormatHandling.Simple,
-                                        TypeNameHandling = TypeNameHandling.All
+                                        TypeNameHandling = TypeNameHandling.Auto
                                     };
                                     jsz.Converters.Add(new StringEnumConverter());
                                     var dserType = parm.ParameterType;
